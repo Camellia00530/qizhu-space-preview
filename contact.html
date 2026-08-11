@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>预约咨询｜栖筑空间设计</title>
+    <link rel="stylesheet" href="assets/style.css" />
+    <link rel="stylesheet" href="assets/enhancements.css" />
+  </head>
+  <body>
+    <header class="nav light-nav">
+      <a class="brand" href="index.html"><i></i>栖筑<span>空间设计</span></a
+      ><button class="menu" aria-label="打开菜单">☰</button>
+      <nav>
+        <a href="index.html">首页</a><a href="cases.html">精选案例</a
+        ><a href="services.html">服务体系</a
+        ><a href="designers.html">设计团队</a
+        ><a class="active" href="contact.html">预约咨询</a>
+      </nav>
+    </header>
+    <main>
+      <section class="contact section">
+        <div>
+          <p class="eyebrow">BEGIN YOUR STORY</p>
+          <h1>聊聊，<br />您理想中的家。</h1>
+          <p>
+            请留下您的需求，我们会在 24 小时内与您联系。<br /><small
+              >此为离线演示表单，不会提交真实信息。</small
+            >
+          </p>
+          <div class="contact-info">
+            咨询电话　400-888-2026<br />工作时间　周二至周日 09:30—18:30
+          </div>
+        </div>
+        <form id="demo-form">
+          <label>您的称呼<input required placeholder="例如：王先生" /></label
+          ><label
+            >联系电话<input
+              required
+              type="tel"
+              placeholder="请输入您的手机号码"
+          /></label>
+          <div class="form-pair">
+            <label
+              >项目面积<select required>
+                <option value="">请选择面积</option>
+                <option>100㎡ 以下</option>
+                <option>100—200㎡</option>
+                <option>200—400㎡</option>
+                <option>400㎡ 以上</option>
+              </select></label
+            ><label
+              >项目类型<select required>
+                <option value="">请选择类型</option>
+                <option>平层住宅</option>
+                <option>别墅设计</option>
+                <option>旧房改造</option>
+                <option>商业空间</option>
+              </select></label
+            >
+          </div>
+          <label
+            >预算范围<select>
+              <option>暂不确定</option>
+              <option>20—50 万</option>
+              <option>50—100 万</option>
+              <option>100—200 万</option>
+              <option>200 万以上</option>
+            </select></label
+          >
+          <fieldset>
+            <legend>偏好风格（可多选）</legend>
+            <label><input type="checkbox" name="style" /> 现代轻奢</label
+            ><label><input type="checkbox" name="style" /> 自然原木</label
+            ><label><input type="checkbox" name="style" /> 侘寂极简</label
+            ><label><input type="checkbox" name="style" /> 法式复古</label>
+          </fieldset>
+          <label
+            >您的需求<textarea
+              placeholder="简单说说您期待的生活方式"
+            ></textarea></label
+          ><button class="button dark" type="submit">提交预约 <b>→</b></button>
+        </form>
+      </section>
+    </main>
+    <div class="modal" id="modal">
+      <div>
+        <button class="close" aria-label="关闭">×</button>
+        <p class="eyebrow">SUBMITTED</p>
+        <h2>已收到您的预约</h2>
+        <p>感谢您的信任。演示版本不会发送真实数据。</p>
+      </div>
+    </div>
+    <footer>
+      <a class="brand" href="index.html"><i></i>栖筑<span>空间设计</span></a>
+      <p>© 2026</p>
+    </footer>
+    <script src="assets/app.js"></script>
+  </body>
+</html>

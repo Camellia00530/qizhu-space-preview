@@ -1,0 +1,448 @@
+/* 最终兼容修复：保证数字、缩放后的导航与案例对比在不同窗口宽度下稳定显示。 */
+body {
+  overflow-x: hidden;
+}
+/* 首页数据区沿用原有的衬线数字样式，避免被案例页兼容规则缩小或换字体。 */
+.metrics strong {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 58px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.03em !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+  color: #252522 !important;
+}
+.metrics .metric-number {
+  display: inline-block;
+  font: inherit !important;
+  color: inherit !important;
+}
+.metrics small {
+  display: inline-block;
+  margin-left: 4px !important;
+  font-family: Arial, "Microsoft YaHei", sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  color: #3e3b36 !important;
+}
+.metrics > div > span {
+  color: #6b655d !important;
+}
+.comparison-section {
+  padding-top: 66px !important;
+  padding-bottom: 66px !important;
+}
+/* 对比框与标准化后的 16:9 图片画布保持同一比例，完整画面才不会被裁切。 */
+.compare {
+  --split: 50%;
+  display: block !important;
+  width: min(100%, 1000px) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  background: #292925;
+}
+.compare-base {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  background: #e9e2d8;
+}
+.compare-before {
+  position: absolute !important;
+  inset: 0 auto 0 0 !important;
+  width: var(--split) !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  border-right: 2px solid #fff;
+}
+.compare-before img {
+  position: absolute !important;
+  inset: 0 !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  background: #e9e2d8;
+}
+.compare-before label,
+.after-label {
+  position: absolute !important;
+  top: 16px;
+  padding: 5px 9px;
+  color: #fff;
+  background: rgba(25, 25, 22, 0.7);
+  font:
+    10px Arial,
+    sans-serif;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.compare-before label {
+  left: 16px;
+}
+.after-label {
+  right: 16px;
+}
+.compare-handle {
+  left: var(--split) !important;
+  z-index: 3;
+}
+.comparison-head {
+  gap: 28px;
+}
+/* 对比两张图均为原生 16:9 素材，因此铺满容器时不会裁掉画面。 */
+.detail-gallery > div {
+  align-items: start;
+}
+.detail-gallery .zoom-image {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: #e9e2d8;
+}
+.detail-gallery .zoom-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 1100px) {
+  .nav {
+    padding: 0 4vw;
+  }
+  .nav nav {
+    gap: 18px;
+  }
+  .nav nav a {
+    font-size: 12px;
+  }
+  .metrics {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px;
+  }
+  .metrics strong {
+    font-size: clamp(42px, 6vw, 58px) !important;
+  }
+}
+@media (max-width: 850px) {
+  .nav {
+    height: 66px;
+  }
+  .menu {
+    display: block;
+  }
+  .nav nav {
+    display: none;
+    position: absolute;
+    top: 66px;
+    left: 0;
+    right: 0;
+    padding: 18px 7vw;
+    flex-direction: column;
+    gap: 12px;
+    background: #292925;
+  }
+  .light-nav nav {
+    background: #f4f1eb;
+  }
+  .nav nav.open {
+    display: flex;
+  }
+  .page-head {
+    padding: 78px 8vw 55px;
+  }
+  .page-head h1 {
+    font-size: clamp(38px, 10vw, 58px);
+  }
+  .metrics {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .metrics .eyebrow {
+    grid-column: 1;
+  }
+  .metrics div {
+    padding: 18px 0 18px 18px;
+  }
+  .feature,
+  .process,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+  .feature-image {
+    min-height: 340px;
+  }
+  .feature-text {
+    padding: 60px 8vw;
+  }
+  .case-grid,
+  .detail-gallery > div,
+  .scope > div {
+    grid-template-columns: 1fr;
+  }
+  .work-wide {
+    grid-row: auto;
+    min-height: 420px;
+  }
+  .detail-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+  .comparison-head {
+    display: block;
+  }
+  .comparison-head p:last-child {
+    margin-top: 12px;
+  }
+  .compare {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* 演示版采用固定桌面画布：浏览器缩放只会整体放大或缩小，不会触发移动端重排。 */
+html,
+body {
+  min-width: 1180px;
+}
+@media (max-width: 1100px) {
+  .nav {
+    height: 82px !important;
+    padding: 0 6vw !important;
+  }
+  .menu {
+    display: none !important;
+  }
+  .nav nav {
+    position: static !important;
+    display: flex !important;
+    flex-direction: row !important;
+    padding: 0 !important;
+    gap: 31px !important;
+    background: transparent !important;
+  }
+  .nav nav a {
+    font-size: 13px !important;
+  }
+  .section {
+    padding: 105px 12vw !important;
+  }
+  .page-head {
+    padding: 112px 12vw 78px !important;
+  }
+  .feature {
+    grid-template-columns: 1.25fr 0.75fr !important;
+  }
+  .feature-image {
+    min-height: 620px !important;
+  }
+  .feature-text {
+    padding: 105px 8vw 60px 6vw !important;
+  }
+  .metrics {
+    grid-template-columns: 1.3fr 1fr 1fr 1fr !important;
+    gap: 25px !important;
+  }
+  .metrics .eyebrow {
+    grid-column: auto !important;
+  }
+  .metrics div {
+    padding-left: 24px !important;
+  }
+  .case-grid {
+    grid-template-columns: 1.35fr 1fr !important;
+  }
+  .work-wide {
+    grid-row: span 2 !important;
+    min-height: 735px !important;
+  }
+  .process {
+    grid-template-columns: 0.75fr 1.25fr !important;
+  }
+  .scope > div {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  .detail-meta {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+  .detail-gallery > div {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .contact {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .form-pair {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+/* 筛选后的案例采用等比例卡片，避免四宫格等横图在窄高卡片中被裁切。 */
+.case-grid.filtered-view {
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+.case-grid.filtered-view .work-card {
+  min-height: 0 !important;
+  aspect-ratio: 16 / 9;
+}
+.case-grid.filtered-view .work-wide {
+  grid-row: auto !important;
+}
+
+/* 案例详情的信息层级与回到作品列表的路径。 */
+.back-to-cases {
+  display: inline-flex;
+  margin-bottom: 30px;
+  color: #302d28;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #a88e70;
+  padding-bottom: 6px;
+}
+.story > p {
+  max-width: 760px;
+}
+.story-detail {
+  margin-top: 18px !important;
+}
+.design-notes {
+  background: #e9e2d8;
+}
+.design-notes > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.design-notes article {
+  border-top: 1px solid #8f8375;
+  padding-top: 17px;
+}
+.design-notes article > span {
+  color: #a88e70;
+  font:
+    12px Arial,
+    sans-serif;
+  letter-spacing: 0.1em;
+}
+.design-notes h3 {
+  margin: 22px 0 10px;
+  font-size: 24px;
+  font-weight: 500;
+}
+.design-notes p {
+  margin: 0;
+  max-width: 270px;
+  color: #655f58;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.related-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 28px;
+}
+.related-head h2 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 500;
+}
+.text-link {
+  color: #5d554c;
+  font-size: 13px;
+}
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.related-card {
+  position: relative;
+  display: flex;
+  min-height: 245px;
+  padding: 22px;
+  overflow: hidden;
+  align-items: end;
+  color: #fff;
+}
+.related-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.related-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.7), transparent 70%);
+}
+.related-card div {
+  position: relative;
+  z-index: 1;
+}
+.related-card span {
+  font:
+    10px Arial,
+    sans-serif;
+  letter-spacing: 0.1em;
+}
+.related-card h3 {
+  margin: 7px 0 0;
+  font-size: 23px;
+  font-weight: 500;
+}
+.bottom-back {
+  margin-top: 42px;
+  margin-bottom: 0;
+}
+
+/* 详情首图与对比图固定使用 16:9 画布，窗口变化时等比例缩放且绝不裁切。 */
+.detail-hero {
+  width: 100%;
+  height: min(56.25vw, 900px) !important;
+  min-height: 0 !important;
+  aspect-ratio: auto;
+  margin: 0;
+  background: #f5f4f1;
+  isolation: isolate;
+}
+/* Apple 式作品画布：完整图片独立呈现，周围留白成为布局的一部分。 */
+.detail-hero > img {
+  z-index: 1;
+  left: 50%;
+  width: min(100%, 1600px) !important;
+  transform: translateX(-50%);
+  object-fit: contain !important;
+  background: transparent !important;
+  border: 1px solid rgba(34, 34, 31, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 20px 48px rgba(27, 25, 21, 0.1);
+}
+.detail-hero::after {
+  z-index: 2;
+  left: 50%;
+  width: min(100%, 1600px);
+  transform: translateX(-50%);
+  border-radius: 14px;
+}
+/* 标题始终落在居中主图左下方，而非两侧留白区域。 */
+.detail-hero > div {
+  z-index: 3 !important;
+  left: max(48px, calc(50% - 800px + 7vw)) !important;
+  bottom: clamp(48px, 7vw, 92px) !important;
+}
+.compare-base,
+.compare-before img {
+  object-fit: contain !important;
+  background: #22211d;
+}
+.detail-gallery .zoom-image img {
+  object-fit: contain !important;
+  background: #e9e2d8;
+}
